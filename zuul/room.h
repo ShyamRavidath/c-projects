@@ -2,8 +2,11 @@
 #define ROOM_H
 
 #include <map>
-#include <string>
+#include <cstring>
+#include <vector>
+#include "item.h"
 using namespace std;
+
 
 // One location in the game
 class Room {
@@ -13,15 +16,16 @@ class Room {
   void setExit(const char* direction, Room* neighbor);
   Room* getExit(const char* direction);
 
-  // tbd: items in the room (add, remove, check)
+  void addItem(Item* item);
+  Item* removeItem(const char* itemName);
 
-  void print();   // tbd: items
+  void print();
 
  private:
-  string name;
-  string description;
-  map<string, Room*> exits; // map, got this from w3schools
-  // tbd: items in the room
+  char name[30];
+  char description[300];
+  map<const char*, Room*> exits; // map, got this from w3schools
+  vector<Item*> items;
 };
 
 #endif
