@@ -1,2 +1,3 @@
 # My C++ Projects
-This is shyam ravidath's c++ projects, as part of cs212
+Shyam ravidath's c++ and DS projects, as part of cs261/262
+Email at shyamravidath@gmail.com for further inquiries.
