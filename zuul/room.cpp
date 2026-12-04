@@ -16,7 +16,7 @@ Room* Room::getExit(const char* direction) {
   if (it == exits.end()) {
     return NULL;
   }
-  return it->second; //room* exit leads to
+  return it->second; //room ptr exit leads to
 }
 
 

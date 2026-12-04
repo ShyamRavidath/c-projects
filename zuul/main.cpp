@@ -43,6 +43,11 @@ int main() {
   while (running) {
     cout << endl << "> ";
     cin.getline(cmd, 40);
+
+    if (!cin) {
+      break;
+    }
+
     
     if (strcmp(cmd, "QUIT") == 0) {
       running = false;
@@ -139,10 +144,10 @@ int main() {
 }
 
 void makeRooms(vector<Room*>& rooms) {
-  rooms.push_back(new Room("Library", "tbd"));
-  rooms.push_back(new Room("Cafeteria", "tbd"));
-  rooms.push_back(new Room("Gym", "tbd"));
-  rooms.push_back(new Room("Courtyard", "tbd"));
+  rooms.push_back(new Room("Library", "You are now in the Library. Nothing much to see here. EXITS: EAST, SOUTH"));
+  rooms.push_back(new Room("Cafeteria", "You are now in the Cafeteria. In the corner of your eye, you see a wet mop. Was the janitor here? EXITS: EAST, SOUTH"));
+  rooms.push_back(new Room("Gym", "You are now in the gym. You see your friend Jon working out, but he won't talk to you. Must be mad. EXITS: EAST, SOUTH"));
+  rooms.push_back(new Room("Courtyard", "You are now in the Courtyard. "));
   rooms.push_back(new Room("Parking Lot", "tbd"));
   rooms.push_back(new Room("Front Office", "tbd"));
   rooms.push_back(new Room("West Hall", "tbd"));
@@ -201,6 +206,8 @@ void printHelp() {
   cout << "Commands: NORTH, SOUTH, EAST, WEST, GET <item>, DROP <item>, INVENTORY, LOOK, HELP, QUIT" << endl;
 }
 
+
+//by "connecting" rooms, we can set exits simply
 void connect(Room* a, const char* dirFromA, Room* b, const char* dirFromB) {
   a->setExit(dirFromA, b);
   b->setExit(dirFromB, a);
@@ -208,10 +215,11 @@ void connect(Room* a, const char* dirFromA, Room* b, const char* dirFromB) {
 
 void printInv(vector<Item*>& inventory) { //print inventory
   if (inventory.empty()) {
-    cout << "You are not carrying anything." << endl;
+    cout << "You're not carrying anything." << endl;
     return;
   }
-  cout << "You are carrying:";
+  
+  cout << "You're carrying:";
   
   for (int i = 0; i < (int)inventory.size(); i++) {
     cout << " " << inventory[i]->getName();
