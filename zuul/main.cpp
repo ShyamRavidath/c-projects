@@ -36,13 +36,15 @@ int main() {
 
   Room* current = rooms[4]; // the starting location
   Room* lab = rooms[12];
+  Room* robotics = rooms[11];
+  bool robotDone = false;
   
   cout << "Zuul!  HELP for commands." << endl;
   current->print();
 
   while (running) {
     cout << endl << "> ";
-    cin.getline(cmd, 40);
+    cin >> cmd;
 
     if (!cin) {
       break;
@@ -93,13 +95,21 @@ int main() {
           dropped = true;
           break;
         }
+        if (strcmp(arg, "ROBOT") == 0 && current == robotics && !robotDone) {
+	  robotDone = true;
+          cout << endl << "The ROBOT spins to life and starts moving..." << endl;
+	  cout << "Oh shoot, it malfunctioned! Sparks fly.shhhhhhh... You need to leave!" << endl;
+	  cout << "You dive EAST out of the room as something skids across the floor." << endl;
+	  lab->addItem(items[0]);
+	  current = lab;
+	  current->print();
+	}
       }
       
       if (!dropped) {
 	//essentially, if nothing dropped, user wasn't carrying it to begin with
         cout << "You are not carrying a " << arg << "." << endl;
       }
-
     }
 
     //directions, moving
@@ -144,21 +154,21 @@ int main() {
 }
 
 void makeRooms(vector<Room*>& rooms) {
-  rooms.push_back(new Room("Library", "You are now in the Library. Nothing much to see here. EXITS: EAST, SOUTH"));
-  rooms.push_back(new Room("Cafeteria", "You are now in the Cafeteria. In the corner of your eye, you see a wet mop. Was the janitor here? EXITS: EAST, SOUTH"));
-  rooms.push_back(new Room("Gym", "You are now in the gym. You see your friend Jon working out, but he won't talk to you. Must be mad. EXITS: EAST, SOUTH"));
-  rooms.push_back(new Room("Courtyard", "You are now in the Courtyard. "));
-  rooms.push_back(new Room("Parking Lot", "tbd"));
-  rooms.push_back(new Room("Front Office", "tbd"));
-  rooms.push_back(new Room("West Hall", "tbd"));
-  rooms.push_back(new Room("Main Hall", "tbd"));
-  rooms.push_back(new Room("East Hall", "tbd"));
-  rooms.push_back(new Room("Art Room", "tbd"));
-  rooms.push_back(new Room("Janitor Closet", "tbd"));
-  rooms.push_back(new Room("Robotics Room", "tbd"));
-  rooms.push_back(new Room("1-20 Lab", "tbd"));
-  rooms.push_back(new Room("Music Room", "tbd"));
-  rooms.push_back(new Room("Teacher Lounge", "tbd"));
+  rooms.push_back(new Room("Library", "Rows of books; Nobody's talking BUD."));
+  rooms.push_back(new Room("Cafeteria", "Tables and trays everywhere. Smells like old pizza. Sniff sniff"));
+  rooms.push_back(new Room("Gym", "Squeaky floors. A beat-up robot sits by the bleachers. What typa ftc was going on here?!"));
+  rooms.push_back(new Room("Courtyard", "Picnic tables and a few trees outside."));
+  rooms.push_back(new Room("Parking Lot", "Your ride left. You're late for class. Haha!"));
+  rooms.push_back(new Room("Front Office", "A secretary types and doesn't look up. She knows you're tardy, as usual"));
+  rooms.push_back(new Room("West Hall", "A long hallway lined with lockers."));
+  rooms.push_back(new Room("Main Hall", "Busy hallway in the middle of school. Smells like crap!"));
+  rooms.push_back(new Room("East Hall", "Posters for the school play cover the walls. New play?"));
+  rooms.push_back(new Room("Art Room", "Paint on every table. Still wet, Eugh"));
+  rooms.push_back(new Room("Janitor Closet", "Buckets, brooms and a strong smell."));
+  rooms.push_back(new Room("Robotics Room", "An empty charging dock sits in the middle."));
+  rooms.push_back(new Room("1-20 Lab", "Computers everywhere. All the cool people are here."));
+  rooms.push_back(new Room("Music Room", "A drum set sits in the corner."));
+  rooms.push_back(new Room("Teacher Lounge", "Stale coffee and a couch. No teachers around hahahaha!"));
 
   /*
   Library | Cafeteria | Gym | Courtyard | Parking Lot
@@ -195,11 +205,11 @@ void makeItems(vector<Room*>& rooms, vector<Item*>& items) {
   items.push_back(new Item("PIZZA", "tbd"));
   items.push_back(new Item("ROBOT", "tbd"));
 
-  rooms[0]->addItem(items[0]); //library
+  
   rooms[14]->addItem(items[1]); //teacher lounge
   rooms[10]->addItem(items[2]); //janitor
   rooms[1]->addItem(items[3]); // caf
-  rooms[11]->addItem(items[4]); // robotics
+  rooms[2]->addItem(items[4]); // gym
 }
 
 void printHelp() {

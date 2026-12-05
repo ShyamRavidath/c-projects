@@ -24,7 +24,7 @@ class Room {
  private:
   char name[30];
   char description[300];
-  map<const char*, Room*> exits; // map, got this from w3schools
+  map<char, Room*> exits; // map, got this from w3schools 
   vector<Item*> items;
 };
 
