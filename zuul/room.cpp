@@ -2,6 +2,8 @@
 #include "room.h"
 using namespace std;
 
+
+//note; items is inherited from room.h ( from # item.h )
 Room::Room(const char* n, const char* d) {
   strcpy(name, n);
   strcpy(description, d);
@@ -32,7 +34,7 @@ Item* Room::removeItem(const char* itemName) {
     if (strcmp(items[i]->getName(), itemName) == 0) {
       Item* found = items[i];
       
-      items.erase(items.begin() + i); // goes to nth+1 index and erases -w3
+      items.erase(items.begin() + i); // goes to nth+1 index and erases - w3
       return found;
     }
   }

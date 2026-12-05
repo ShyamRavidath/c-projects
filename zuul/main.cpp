@@ -9,8 +9,24 @@ using namespace std;
 Name: Shyam Ravidath
 Class: C++ programming
 Program: Zuul
-Instructions: Tbd (commands, how to win, map/walkthrough); decided win condition is being in lab with flashdrive and laptop
+
+Commands (ALL CAPS): NORTH, SOUTH, EAST, WEST, GET <item>, DROP <item>,
+                     INVENTORY, LOOK, HELP, QUIT
+Goal: reach the 1-20 Lab carrying the LAPTOP and the FLASHDRIVE.
+
+Map (> start, * goal):
+  [   Library    ]--[  Cafeteria   ]  [     Gym      ]--[  Courtyard   ]--[ >Parking Lot ]
+          |                 |                 |                 |                 |
+  [ Front Office ]--[  West Hall   ]--[  Main Hall   ]--[  East Hall   ]  [   Art Room   ]
+          |                                   |                                   |
+  [Janitor Closet]--[Robotics Room ]--[  *1-20 Lab   ]--[  Music Room  ]--[Teacher Lounge]
+
+Walkthru :
+  SOUTH, SOUTH, GET LAPTOP, WEST, WEST, NORTH, NORTH, GET ROBOT,
+  SOUTH, SOUTH, WEST, DROP ROBOT, GET FLASHDRIVE
+  (The robot malfunctions in the Robotics Room and flings the flashdrive into the Lab.)
 */
+
 
 // prototypes
 void makeRooms(vector<Room*>& rooms);   // create 15 rooms + link exits
@@ -95,20 +111,20 @@ int main() {
           dropped = true;
           break;
         }
-        if (strcmp(arg, "ROBOT") == 0 && current == robotics && !robotDone) {
-	  robotDone = true;
-          cout << endl << "The ROBOT spins to life and starts moving..." << endl;
-	  cout << "Oh shoot, it malfunctioned! Sparks fly.shhhhhhh... You need to leave!" << endl;
-	  cout << "You dive EAST out of the room as something skids across the floor." << endl;
-	  lab->addItem(items[0]);
-	  current = lab;
-	  current->print();
-	}
       }
-      
+      if (strcmp(arg, "ROBOT") == 0 && current == robotics && !robotDone) {
+	robotDone = true;
+	cout << endl << "The ROBOT spins to life and starts moving..." << endl;
+	cout << "Oh shoot, it malfunctioned! Sparks fly.shhhhhhh... You need to leave!" << endl;
+	cout << "You dive EAST out of the room as something skids across the floor." << endl;
+	lab->addItem(items[0]);
+	current = lab;
+	current->print();
+      }
+     
       if (!dropped) {
 	//essentially, if nothing dropped, user wasn't carrying it to begin with
-        cout << "You are not carrying a " << arg << "." << endl;
+	cout << "You are not carrying a " << arg << "." << endl;
       }
     }
 
@@ -176,7 +192,7 @@ void makeRooms(vector<Room*>& rooms) {
   Janitor | Robotics  | 1-20| Music Room| Teacher Lounge
   */
   
-  
+  //connect. this is the easiest way i could think of, to keep map readable.
   connect(rooms[0], "EAST", rooms[1], "WEST");
   connect(rooms[2], "EAST", rooms[3], "WEST");
   connect(rooms[3], "EAST", rooms[4], "WEST");
@@ -199,11 +215,11 @@ void makeRooms(vector<Room*>& rooms) {
 }
 
 void makeItems(vector<Room*>& rooms, vector<Item*>& items) {
-  items.push_back(new Item("FLASHDRIVE", "tbd"));
-  items.push_back(new Item("LAPTOP", "tbd"));
-  items.push_back(new Item("MOP", "tbd"));
-  items.push_back(new Item("PIZZA", "tbd"));
-  items.push_back(new Item("ROBOT", "tbd"));
+  items.push_back(new Item("FLASHDRIVE", "YES, u found it-stats presentation's on here!"));
+  items.push_back(new Item("LAPTOP", "Thinkpad. Machine. 20% battery tho :(."));
+  items.push_back(new Item("MOP", "Still wet, why would u pick this up??"));
+  items.push_back(new Item("PIZZA", "One cold slice. You're hungry though."));
+  items.push_back(new Item("ROBOT", "A beat up robot. A few screws and an allen key, though, and you'd be good to go for comp."));
 
   
   rooms[14]->addItem(items[1]); //teacher lounge
