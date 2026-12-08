@@ -112,7 +112,7 @@ int main() {
           break;
         }
       }
-      if (strcmp(arg, "ROBOT") == 0 && current == robotics && !robotDone) {
+      if (dropped && strcmp(arg, "ROBOT") == 0 && current == robotics && !robotDone) {
 	robotDone = true;
 	cout << endl << "The ROBOT spins to life and starts moving..." << endl;
 	cout << "Oh shoot, it malfunctioned! Sparks fly.shhhhhhh... You need to leave!" << endl;

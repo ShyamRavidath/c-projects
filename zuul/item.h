@@ -10,6 +10,7 @@ class Item {
 
   const char* getName();
   const char* getDescription();
+  ~Item();
 
  private:
   char name[30];

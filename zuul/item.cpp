@@ -10,6 +10,10 @@ const char* Item::getName() {
   return name;
 }
 
+Item:: ~Item() {
+
+}
+
 const char* Item::getDescription() {
   return description;
 }

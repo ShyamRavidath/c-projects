@@ -9,6 +9,9 @@ Room::Room(const char* n, const char* d) {
   strcpy(description, d);
 } // init desc, name
 
+Room:: ~Room() {
+
+}
 void Room::setExit(const char* direction, Room* neighbor) {
   exits[direction[0]] = neighbor;
 }
@@ -20,6 +23,7 @@ Room* Room::getExit(const char* direction) {
   }
   return it->second; //room ptr exit leads to
 }
+
 
 
 void Room::addItem(Item* item) {

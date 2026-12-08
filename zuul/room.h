@@ -19,6 +19,7 @@ class Room {
   void addItem(Item* item);
   Item* removeItem(const char* itemName); //ask for item name
 
+  ~Room();
   void print();
 
  private:
