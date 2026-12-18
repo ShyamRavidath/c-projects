@@ -1,0 +1,25 @@
+#include "Node.h"
+Node::Node() {
+  next = NULL;
+}
+
+Node::~Node() {
+  delete &value;
+  next = NULL;
+}
+
+void Node::setValue(int newvalue) {
+  value = newvalue;
+}
+
+int Node::getValue() {
+  return value
+}
+
+void Node::setNext(Node* newnext) {
+  next = newnext;
+}
+
+Node* Node::getNext() {
+  return next;
+}
