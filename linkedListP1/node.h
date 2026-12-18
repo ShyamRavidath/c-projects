@@ -6,7 +6,7 @@ using namespace std;
 
 class Node{
  public:
-  Node()
+  Node();
   ~Node();
   void setValue(int newvalue);
   int getValue();
@@ -16,4 +16,5 @@ class Node{
   int value;
   Node* next;
 };
+#endif
  

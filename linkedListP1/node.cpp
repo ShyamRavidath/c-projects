@@ -1,5 +1,6 @@
 #include "Node.h"
 Node::Node() {
+  value = 0;
   next = NULL;
 }
 
@@ -13,7 +14,7 @@ void Node::setValue(int newvalue) {
 }
 
 int Node::getValue() {
-  return value
+  return value;
 }
 
 void Node::setNext(Node* newnext) {
