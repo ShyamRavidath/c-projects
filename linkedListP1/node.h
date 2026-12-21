@@ -2,18 +2,25 @@
 #define NODE_H
 #include <iostream>
 
+class Student;
 using namespace std;
+
+/*
+  node = one link
+  node has its own student
+  node isn't the owner of next node
+*/
+
 
 class Node{
  public:
-  Node();
+  Node(Student* newstudent);
   ~Node();
-  void setValue(int newvalue);
-  int getValue();
+  Student* getStudent();
   void setNext(Node* newnext);
   Node* getNext();
  private:
-  int value;
+  Student* student;
   Node* next;
 };
 #endif

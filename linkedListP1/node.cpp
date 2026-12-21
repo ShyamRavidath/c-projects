@@ -1,21 +1,18 @@
 #include "Node.h"
-Node::Node() {
-  value = 0;
+#include student.h
+#include <cstring>
+
+Node::Node(Student* newstudent) {
+  student = newstudent;
   next = NULL;
 }
 
 Node::~Node() {
-  delete &value;
+  delete student;
   next = NULL;
 }
 
-void Node::setValue(int newvalue) {
-  value = newvalue;
-}
-
-int Node::getValue() {
-  return value;
-}
+// write the get student part here
 
 void Node::setNext(Node* newnext) {
   next = newnext;
